@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 3,
+  "mode": "branch-paths",
+  "portalUrl": "https://lep-ton.github.io/gamex-proctor-simulator/",
+  "versions": {
+    "illustrated": {
+      "name": "插画首版",
+      "path": "illustrated/",
+      "url": "https://lep-ton.github.io/gamex-proctor-simulator/illustrated/",
+      "storageKey": "gamex-proctor-illustrated-v1",
+      "sourceRepository": "LeP-Ton/gamex-proctor-simulator",
+      "sourceBranch": "codex/illustrated",
+      "provenanceUrl": "https://lep-ton.github.io/gamex-proctor-simulator/illustrated/deployment.json"
+    },
+    "photo": {
+      "name": "照片版 · 会话54",
+      "path": "photo/",
+      "url": "https://lep-ton.github.io/gamex-proctor-simulator/photo/",
+      "storageKey": "gamex-proctor-photo-v1",
+      "sourceRepository": "LeP-Ton/gamex-proctor-simulator",
+      "sourceBranch": "codex/photo",
+      "provenanceUrl": "https://lep-ton.github.io/gamex-proctor-simulator/photo/deployment.json"
+    },
+    "realistic": {
+      "name": "3D版 · 会话88",
+      "path": "realistic/",
+      "url": "https://lep-ton.github.io/gamex-proctor-simulator/realistic/",
+      "storageKey": "gamex-proctor-v1",
+      "sourceRepository": "LeP-Ton/gamex-proctor-simulator",
+      "sourceBranch": "codex/realistic",
+      "provenanceUrl": "https://lep-ton.github.io/gamex-proctor-simulator/realistic/deployment.json"
+    }
+  },
+  "portalCommit": "282e8e600d08a9bc98715692189b5bada1e99048"
+}

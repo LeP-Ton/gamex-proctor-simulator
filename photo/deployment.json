@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "version": "photo",
+  "sourceRepository": "LeP-Ton/gamex-proctor-simulator",
+  "sourceBranch": "codex/photo",
+  "sourceCommit": "76da74f985422fc5a836a1c8f6ae6f09660c24aa",
+  "sourceTree": "d5fd4a6721a3fa67afb7d4baca9886de6c0008b2",
+  "deploymentRepository": "LeP-Ton/gamex-proctor-simulator",
+  "deploymentBranch": "gh-pages"
+}
