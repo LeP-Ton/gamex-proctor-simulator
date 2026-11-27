@@ -1,22 +1,16 @@
 # GameX · 监考模拟器 · 插画首版
 
-当前版本分支：`codex/illustrated`。代码基线为首版交付 `be6f57f`，沿用外部 Pages 适配后的 `6e3af47`；游戏引擎、界面、插画和操作保留首版，隔离同域名下的存档键并独立发布。
+当前版本分支：`codex/illustrated`。代码基线为首版交付 `be6f57f`，沿用外部 Pages 适配后的 `6e3af47`；游戏引擎、界面、插画和操作保留首版，使用独立存档键。
 
-[选择其他版本](https://lep-ton.github.io/gamex-proctor-simulator/) · [双版本发布权威记录](https://github.com/LeP-Ton/gamex-proctor-simulator/blob/main/.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。
+[选择其他版本](https://lep-ton.github.io/gamex-proctor-simulator/) · [三版本发布记录](https://github.com/LeP-Ton/gamex-proctor-simulator/blob/main/.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。
 
 在「考场视频巡查系统」中同时观察六路画面，发现明确违规后直接点击人物或物品。单局固定六分钟，挑战同种子下的最高成绩。
 
 ## GitHub Pages 发布
 
-在线试玩：**[打开插画版独立站点](https://lep-ton.github.io/gamex-proctor-illustrated/)**。
+[插画首版试玩](https://lep-ton.github.io/gamex-proctor-simulator/illustrated/) · [版本选择](https://lep-ton.github.io/gamex-proctor-simulator/)
 
-源码仓库：[LeP-Ton/gamex-proctor-simulator](https://github.com/LeP-Ton/gamex-proctor-simulator)，已按用户明确授权设为公开；首次 Pages 发布已完成。
-
-本分支的 `.github/workflows/pages.yml` 在源码仓库测试构建，固定提交镜像到 [独立部署仓库](https://github.com/LeP-Ton/gamex-proctor-illustrated) 后单独测试、构建和发布自己的 Pages。写实站点不参与该发布；main 仅作为版本选择入口。
-
-`vite.config.ts` 使用相对资源路径，兼容 GitHub Pages 仓库子路径和根目录部署。浏览器记录按访问域名保存，换域名不会自动迁移旧成绩。
-
-发布状态及验证证据见[发布记录](.agentdocs/workflow/REQ-20261113124409-监考模拟器/20261113151338-GitHubPages发布.md)和[成功的部署任务](https://github.com/LeP-Ton/gamex-proctor-simulator/actions/runs/43386579467)。
+本分支 `codex/illustrated` 的运行文件更新时，GitHub Actions 以固定提交测试、构建并更新本仓库 `/illustrated/`。其余版本的构建文件会在同一 Pages 快照中保留。当前源码提交和源树见[版本来源](https://lep-ton.github.io/gamex-proctor-simulator/illustrated/deployment.json)，全局验收见[发布记录](https://github.com/LeP-Ton/gamex-proctor-simulator/blob/main/.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。
 
 ## 本地启动
 
