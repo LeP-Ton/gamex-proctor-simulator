@@ -3,8 +3,8 @@
   "version": "photo",
   "sourceRepository": "LeP-Ton/gamex-proctor-simulator",
   "sourceBranch": "codex/photo",
-  "sourceCommit": "76da74f985422fc5a836a1c8f6ae6f09660c24aa",
-  "sourceTree": "d5fd4a6721a3fa67afb7d4baca9886de6c0008b2",
+  "sourceCommit": "a4f873777314208a67db50cd20167547fb8a01f5",
+  "sourceTree": "a82f93fd45bc42749aae46403f9d621fbecb0f4f",
   "deploymentRepository": "LeP-Ton/gamex-proctor-simulator",
   "deploymentBranch": "gh-pages"
 }
