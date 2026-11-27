@@ -1,4 +1,4 @@
-name: 发布监考模拟器版本选择页
+name: 发布监考模拟器到同仓库 Pages
 
 on:
   push:
@@ -6,45 +6,110 @@ on:
     paths:
       - ".github/workflows/pages.yml"
       - "scripts/build-pages.mjs"
+      - "scripts/assemble-pages.mjs"
       - "sites/**"
       - "public/favicon.svg"
       - "tests/pages.test.mjs"
+  workflow_call:
   workflow_dispatch:
+    inputs:
+      target:
+        description: 选择要构建的版本或入口
+        type: choice
+        options: [all, portal, illustrated, photo, realistic]
+        default: all
 
 permissions:
   contents: read
 
 concurrency:
-  group: github-pages
-  cancel-in-progress: false
+  group: gamex-pages
+  queue: max
 
 jobs:
   build:
-    name: 检查并构建版本选择页
-    if: github.ref == 'refs/heads/main'
+    name: 测试并组装发布产物
+    if: github.repository == 'LeP-Ton/gamex-proctor-simulator' && github.ref_type == 'branch'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      pages: read
+    outputs:
+      baseline: ${{ steps.assemble.outputs.baseline }}
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: ${{ github.ref_name == 'main' && github.sha || 'main' }}
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: "22"
-      - name: 验证入口、旧书签与构建边界
+      - name: 测试入口与路径
         run: node --test tests/pages.test.mjs
-      - name: 仅构建选择页与兼容跳转
-        run: node scripts/build-pages.mjs --output dist
+      - name: 从源分支构建所选版本
+        id: assemble
+        env:
+          PROCTOR_PAGES_REF: ${{ github.ref_name }}
+          PROCTOR_PAGES_COMMIT: ${{ github.sha }}
+          PROCTOR_PAGES_TARGET: ${{ inputs.target }}
+        run: node scripts/assemble-pages.mjs "$RUNNER_TEMP/proctor-site"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: assembled-pages
+          path: ${{ runner.temp }}/proctor-site
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  stage:
+    name: 保存本站产物并上传 Pages
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pages: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          path: release
+      - uses: actions/download-artifact@v8
+        with:
+          name: assembled-pages
+          path: ${{ runner.temp }}/proctor-site
       - uses: actions/configure-pages@v6
+      - name: 快进更新 gh-pages 产物分支
+        working-directory: release
+        env:
+          BASELINE: ${{ needs.build.outputs.baseline }}
+        run: |
+          set -euo pipefail
+          if git show-ref --verify --quiet refs/remotes/origin/gh-pages; then
+            git switch --detach refs/remotes/origin/gh-pages
+            actual="$(git rev-parse HEAD)"
+          else
+            git switch --orphan pages-output
+            actual=absent
+          fi
+          rsync --archive --delete --exclude='.git' "$RUNNER_TEMP/proctor-site/" ./
+          git add --all
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          if [[ "$actual" != "$BASELINE" ]]; then
+            printf '产物分支在构建期间变化，请重新运行构建。\n' >&2
+            exit 1
+          fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m '更新监考模拟器 Pages 产物'
+          git push origin HEAD:refs/heads/gh-pages
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist
+          path: ${{ runner.temp }}/proctor-site
+
   deploy:
-    name: 部署版本选择页
-    if: github.ref == 'refs/heads/main'
-    needs: build
+    name: 部署主仓库 Pages
+    needs: stage
     runs-on: ubuntu-latest
     permissions:
       pages: write

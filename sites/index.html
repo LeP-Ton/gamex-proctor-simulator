@@ -12,9 +12,7 @@
       // motion-4 恢复会话54的照片版；其余历史参数沿用3D版去向。
       const legacyQuery = new URLSearchParams(location.search);
       if (legacyQuery.has("v") || legacyQuery.has("debug")) {
-        const target = new URL(legacyQuery.get("v") === "motion-4"
-          ? "https://lep-ton.github.io/gamex-proctor-photo/"
-          : "https://lep-ton.github.io/gamex-proctor-realistic/");
+        const target = new URL(legacyQuery.get("v") === "motion-4" ? "./photo/" : "./realistic/", location.href);
         target.search = location.search;
         target.hash = location.hash;
         location.replace(target.href);
@@ -35,7 +33,7 @@
           <h2>插画首版</h2>
           <p>保留最初可玩版本的插画人物与考场，动作清楚，画面轻快。</p>
           <ul><li>原版插画画面</li><li>六屏巡查与完整考试</li><li>教学、结算与事件复盘</li></ul>
-          <a class="play" href="https://lep-ton.github.io/gamex-proctor-illustrated/">开始插画版 <span aria-hidden="true">↗</span></a>
+          <a class="play" href="./illustrated/">开始插画版 <span aria-hidden="true">↗</span></a>
         </article>
         <article class="version photo">
           <div class="card-top"><span class="version-tag">会话54 · motion-4</span><span class="number">02</span></div>
@@ -43,7 +41,7 @@
           <h2>照片版</h2>
           <p>保留照片人物与教室合成的监控画面，延续会话54的连贯动作版本。</p>
           <ul><li>照片人物与教室素材</li><li>二维网格连续变形动作</li><li>六屏巡查、教学与复盘</li></ul>
-          <a class="play" href="https://lep-ton.github.io/gamex-proctor-photo/">开始照片版 <span aria-hidden="true">↗</span></a>
+          <a class="play" href="./photo/">开始照片版 <span aria-hidden="true">↗</span></a>
         </article>
         <article class="version realistic">
           <div class="card-top"><span class="version-tag">会话88 · rig-5</span><span class="number">03</span></div>
@@ -51,10 +49,10 @@
           <h2>3D版</h2>
           <p>采用三维人物和教室建模，呈现脚步、转向、走门与统一光照阴影。</p>
           <ul><li>三维骨骼人物与实体桌椅</li><li>脚步、转向和离场全过程</li><li>六屏巡查、教学与复盘</li></ul>
-          <a class="play" href="https://lep-ton.github.io/gamex-proctor-realistic/">开始3D版 <span aria-hidden="true">↗</span></a>
+          <a class="play" href="./realistic/">开始3D版 <span aria-hidden="true">↗</span></a>
         </article>
       </section>
-      <p class="save-note"><span aria-hidden="true">◇</span> 三个版本独立部署，设置与成绩分别保存，可随时切换体验。</p>
+      <p class="save-note"><span aria-hidden="true">◇</span> 三个版本的设置与成绩分别保存。</p>
       <footer>考场视频巡查系统 · 中文单机观察游戏</footer>
     </main>
   </body>

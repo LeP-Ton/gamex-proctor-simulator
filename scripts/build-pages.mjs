@@ -4,23 +4,21 @@ import { randomUUID } from "node:crypto";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const versions = {
-  illustrated: {
-    name: "插画首版", sourceRepository: "LeP-Ton/gamex-proctor-simulator", sourceBranch: "codex/illustrated",
-    deploymentRepository: "LeP-Ton/gamex-proctor-illustrated", url: "https://lep-ton.github.io/gamex-proctor-illustrated/",
-    provenanceUrl: "https://lep-ton.github.io/gamex-proctor-illustrated/deployment.json", storageKey: "gamex-proctor-illustrated-v1",
-  },
-  photo: {
-    name: "照片版 · 会话54", sourceRepository: "LeP-Ton/gamex-proctor-simulator", sourceBranch: "codex/photo",
-    deploymentRepository: "LeP-Ton/gamex-proctor-photo", url: "https://lep-ton.github.io/gamex-proctor-photo/",
-    provenanceUrl: "https://lep-ton.github.io/gamex-proctor-photo/deployment.json", storageKey: "gamex-proctor-photo-v1",
-  },
-  realistic: {
-    name: "3D版 · 会话88", sourceRepository: "LeP-Ton/gamex-proctor-simulator", sourceBranch: "codex/realistic",
-    deploymentRepository: "LeP-Ton/gamex-proctor-realistic", url: "https://lep-ton.github.io/gamex-proctor-realistic/",
-    provenanceUrl: "https://lep-ton.github.io/gamex-proctor-realistic/deployment.json", storageKey: "gamex-proctor-v1",
-  },
-};
+export const repository = "LeP-Ton/gamex-proctor-simulator";
+const portalUrl = "https://lep-ton.github.io/gamex-proctor-simulator/";
+export const versions = Object.fromEntries([
+  ["illustrated", "插画首版", "gamex-proctor-illustrated-v1"],
+  ["photo", "照片版 · 会话54", "gamex-proctor-photo-v1"],
+  ["realistic", "3D版 · 会话88", "gamex-proctor-v1"],
+].map(([version, name, storageKey]) => {
+  const subpath = `${version}/`;
+  const url = new URL(subpath, portalUrl).href;
+  return [version, {
+    name, path: subpath, url, storageKey, sourceRepository: repository,
+    sourceBranch: `codex/${version}`, provenanceUrl: url + "deployment.json",
+  }];
+}));
+
 function inside(parent, child) {
   const value = path.relative(parent, child);
   return value === "" || (!value.startsWith(`..${path.sep}`) && value !== ".." && !path.isAbsolute(value));
@@ -44,21 +42,9 @@ function validateResources(html) {
     const clean = reference.split(/[?#]/, 1)[0];
     if (!["./style.css", "./favicon.svg"].includes(clean)) throw new Error(`选择页资源必须限定在已打包的相对地址：${reference}`);
   }
-  for (const version of Object.values(versions)) if (!html.includes(`href="${version.url}"`)) throw new Error(`选择页缺少独立站点入口：${version.url}`);
+  for (const version of Object.values(versions)) if (!html.includes(`href="./${version.path}"`)) throw new Error(`选择页缺少版本入口：${version.url}`);
 }
-function redirect(version) {
-  const target = versions[version];
-  return `<!doctype html>
-<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${target.name} · 独立站点</title><link rel="icon" href="../favicon.svg"><link rel="stylesheet" href="../style.css"><script>
-// 兼容原子目录书签，查询参数与复盘片段完整带到独立站点。
-const target = new URL(${JSON.stringify(target.url)});
-target.search = location.search;
-target.hash = location.hash;
-location.replace(target.href);
-</script></head><body><main><header class="page-heading"><h1>${target.name}已独立部署</h1><p>正在前往独立试玩站点。</p></header><a class="play" href="${target.url}">继续访问${target.name}</a></main></body></html>\n`;
-}
-
-/** main 只生成选择页与旧地址跳转，不检出、测试或打包三个游戏。 */
+/** 生成选择页和版本路径映射，游戏产物由发布工作流组装。 */
 export async function buildPages(options) {
   const output = path.resolve(options.output);
   const siteDir = path.resolve(options.siteDir ?? path.join(root, "sites"));
@@ -73,8 +59,7 @@ export async function buildPages(options) {
   ]);
   validateResources(html.toString("utf8"));
   const manifest = {
-    schemaVersion: 2, mode: "independent-sites", portalUrl: "https://lep-ton.github.io/gamex-proctor-simulator/", versions,
-    legacyPaths: { "illustrated/": versions.illustrated.url, "photo/": versions.photo.url, "realistic/": versions.realistic.url },
+    schemaVersion: 3, mode: "branch-paths", portalUrl, versions,
   };
   const parent = path.dirname(output);
   await mkdir(parent, { recursive: true });
@@ -87,7 +72,6 @@ export async function buildPages(options) {
       writeFile(path.join(staged, "favicon.svg"), favicon), writeFile(path.join(staged, ".nojekyll"), ""),
       writeFile(path.join(staged, "manifest.json"), `${JSON.stringify(manifest, null, 2)}\n`),
     ]);
-    for (const version of Object.keys(versions)) { await mkdir(path.join(staged, version)); await writeFile(path.join(staged, version, "index.html"), redirect(version)); }
     if (await info(output)) { await rename(output, backup); backedUp = true; }
     try { await rename(staged, output); }
     catch (error) { if (backedUp) { await rename(backup, output); backedUp = false; } throw error; }
@@ -102,6 +86,6 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
     if (args.length !== 2 || args[0] !== "--output" || !args[1] || args[1].startsWith("--")) throw new Error("只接受 --output <选择页输出目录>。");
     const manifest = await buildPages({ output: args[1] });
     console.log(`已生成版本选择页：${path.resolve(args[1])}`);
-    for (const version of Object.values(manifest.versions)) console.log(`${version.name}独立站点：${version.url}`);
+    for (const version of Object.values(manifest.versions)) console.log(`${version.name}：${version.url}`);
   } catch (error) { console.error(`选择页构建失败：${error.message}`); process.exitCode = 1; }
 }
