@@ -6,21 +6,13 @@
 
 图片均为 AI 生成原创素材，运行时不调用 AI 或远程素材服务。首次进入会等待约 4.5MB 本地素材解码，失败可重试。新开局使用 `motion-4`；三代旧记录继续按原画面复盘，四种视觉条件的最佳成绩分别保存，计分机会保持不变。
 
-## 三个独立版本与 Pages
+## GitHub Pages 发布
 
-| 版本 | 源码分支 | 独立试玩 |
-| --- | --- | --- |
-| 插画首版 | `codex/illustrated` | [插画版](https://lep-ton.github.io/gamex-proctor-illustrated/) |
-| 照片版（会话-54，`motion-4`） | `codex/photo` | [照片版](https://lep-ton.github.io/gamex-proctor-photo/) |
-| 3D 版（会话-88，`rig-5`） | `codex/realistic` | [3D 版](https://lep-ton.github.io/gamex-proctor-realistic/) |
+[照片版试玩](https://lep-ton.github.io/gamex-proctor-simulator/photo/) · [版本选择](https://lep-ton.github.io/gamex-proctor-simulator/)
 
-[统一版本选择页](https://lep-ton.github.io/gamex-proctor-simulator/)。三个源码分支均保留在公开的 [gamex-proctor-simulator](https://github.com/LeP-Ton/gamex-proctor-simulator)；每个游戏使用自己的公开部署仓库，分别发布 Pages。
+本分支 `codex/photo` 的运行文件更新时，GitHub Actions 以固定提交测试、构建并更新本仓库 `/photo/`。其余版本的构建文件会在同一 Pages 快照中保留。当前源码提交和源树见[版本来源](https://lep-ton.github.io/gamex-proctor-simulator/photo/deployment.json)，全局验收见[发布记录](https://github.com/LeP-Ton/gamex-proctor-simulator/blob/main/.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。
 
-本分支从会话-54 对应归档 `f258a19fba00ecc4dc62f39664a559698d20580b` 恢复，保留照片网格动作、素材与 rule `1.0.0`。不是 Three.js 全场景建模版本。运行画面和规则不改；存档键改为 `gamex-proctor-photo-v1`，与插画、3D 版隔离。原域名旧照片记录留在 3D 站原存档中，照片独立站从自己的记录开始。
-
-`.github/workflows/pages.yml` 对 `codex/photo` 的运行相关变更测试、构建；只有 `LeP-Ton/gamex-proctor-photo` 仓库的同名分支可部署。源仓库不会从照片分支覆盖统一选择页。纯文档更新不重复部署。
-
-发布进展和验收见[三版本独立发布记录](.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。素材与原始提示词见[照片素材说明](public/assets/photo-3/README.md)和[新增人物说明](public/assets/motion-4/README.md)。
+照片版由会话-54 的 `motion-4` 基线恢复，使用照片网格动画和原有规则 `1.0.0`。本地存档键为 `gamex-proctor-photo-v1`。历史复盘兼容关系及原始素材见[照片版恢复记录](.agentdocs/workflow/REQ-20261116130906-双版本分支发布/20261116161718-照片版独立发布.md)。
 
 ## 本地启动
 

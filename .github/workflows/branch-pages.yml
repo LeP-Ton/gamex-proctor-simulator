@@ -1,0 +1,26 @@
+name: 由版本分支发布 Pages
+
+on:
+  push:
+    branches: [codex/illustrated, codex/photo, codex/realistic]
+    paths:
+      - "src/**"
+      - "public/**"
+      - "tests/**"
+      - "index.html"
+      - "vite.config.*"
+      - "package.json"
+      - "package-lock.json"
+      - ".npmrc"
+      - "tsconfig*.json"
+      - ".github/workflows/branch-pages.yml"
+      - ".github/workflows/pages.yml"
+
+jobs:
+  publish:
+    if: github.repository == 'LeP-Ton/gamex-proctor-simulator'
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    uses: LeP-Ton/gamex-proctor-simulator/.github/workflows/pages.yml@main
