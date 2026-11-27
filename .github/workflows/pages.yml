@@ -91,7 +91,8 @@ jobs:
             git switch --orphan pages-output
             actual=absent
           fi
-          rsync --archive --delete --exclude='.git' "$RUNNER_TEMP/proctor-site/" ./
+          # 只换提交号时，来源清单的大小可能相同。按内容同步。
+          rsync --archive --checksum --delete --exclude='.git' "$RUNNER_TEMP/proctor-site/" ./
           git add --all
           if git diff --cached --quiet; then
             exit 0
