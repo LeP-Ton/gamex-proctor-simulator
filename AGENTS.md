@@ -11,7 +11,7 @@
 - 复盘必须从实际种子和输入日志重建，禁止修改原局；正式界面不泄露目标或倒计时。
 - 参数与规则版本集中在 `src/engine/config.ts`。规则变更须更新版本，避免混排成绩。
 - 实际代码变更须维护对应需求 README 和阶段记录，不在本文件堆积阶段进度。
-- 本分支为 `codex/realistic` 写实版；`codex/illustrated` 保留插画首版。两版分别镜像到 `LeP-Ton/gamex-proctor-realistic`、`LeP-Ton/gamex-proctor-illustrated` 独立测试、构建和部署 Pages；main 只维护选择入口和权威发布记录。禁止再请求 main 联合构建两版。
+- 本版本从 `codex/realistic` 发布到主仓库 Pages 的 `/realistic/`。运行文件更新时，`.github/workflows/branch-pages.yml` 调用 main 发布流程构建当前版本。Vite 使用相对资源路径。
 - `.npmrc` 和锁文件使用公开 npm 源，避免把本机内网镜像写入外部构建所需的下载地址。
 - 当前 `rig-5` 使用 `public/assets/rig-5/` 的 CC0 普通人物、骨骼动画与三维桌椅；模型来源、处理和 SHA 在同目录。素材和图形上下文准备完成才允许开局；加载失败可重试，丢失上下文会暂停并等待恢复。
 - 视觉条件由 `visualVersion` 隔离成绩，不纳入计分事件随机流；经典版及 V2 记录分别使用冻结的 `legacy-geometry.ts`、`monitor-geometry.ts` 复盘。素材裁剪与掩码由可选离线脚本生成，不应手改生成数据。

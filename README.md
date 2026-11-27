@@ -1,8 +1,8 @@
 # GameX · 监考模拟器 · 写实版
 
-当前源码分支为 `codex/realistic`；游戏单独部署到 [写实版 Pages](https://lep-ton.github.io/gamex-proctor-realistic/)，插画版有自己的 [Pages 站点](https://lep-ton.github.io/gamex-proctor-illustrated/)。两个站点各自测试、构建和发布。
+当前源码分支为 `codex/realistic`，保留会话-88 的 3D 实现及后续开发。
 
-[选择其他版本](https://lep-ton.github.io/gamex-proctor-simulator/) · [双版本发布权威记录](https://github.com/LeP-Ton/gamex-proctor-simulator/blob/main/.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。
+[选择其他版本](https://lep-ton.github.io/gamex-proctor-simulator/) · [三版本发布记录](https://github.com/LeP-Ton/gamex-proctor-simulator/blob/main/.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。
 
 在「考场视频巡查系统」中同时观察六路画面，发现明确违规后直接点击人物或物品。单局固定六分钟，挑战同种子下的最高成绩。
 
@@ -14,15 +14,11 @@
 
 ## GitHub Pages 发布
 
-在线试玩：**[打开独立写实版](https://lep-ton.github.io/gamex-proctor-realistic/)**。
+[3D 版试玩](https://lep-ton.github.io/gamex-proctor-simulator/realistic/) · [版本选择](https://lep-ton.github.io/gamex-proctor-simulator/)
 
-权威源码：[原仓库 codex/realistic](https://github.com/LeP-Ton/gamex-proctor-simulator/tree/codex/realistic)。发布镜像：[LeP-Ton/gamex-proctor-realistic](https://github.com/LeP-Ton/gamex-proctor-realistic)。插画版在另一个仓库发布，更新真实版不构建或覆盖插画站点。
+本分支 `codex/realistic` 的运行文件更新时，GitHub Actions 以固定提交测试、构建并更新本仓库 `/realistic/`。其余版本的构建文件会在同一 Pages 快照中保留。当前源码提交和源树见[版本来源](https://lep-ton.github.io/gamex-proctor-simulator/realistic/deployment.json)，全局验收见[发布记录](https://github.com/LeP-Ton/gamex-proctor-simulator/blob/main/.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。
 
-本分支 `.github/workflows/pages.yml` 先测试和构建；仅在写实部署仓库才上传和部署自己的 Pages。镜像的 `public/deployment.json` 记录权威源码分支、完整提交与目录树，可从线上核对实际来源；不再请求 main 联合部署。
-
-`vite.config.ts` 使用相对资源路径，兼容 GitHub Pages 仓库子路径和根目录部署。浏览器记录按访问域名保存，换域名不会自动迁移旧成绩。
-
-独立部署权威记录见[双版本发布需求](https://github.com/LeP-Ton/gamex-proctor-simulator/blob/main/.agentdocs/workflow/REQ-20261116130906-双版本分支发布/README.md)。本次实现与动态验收见[三维人物与场景返修](.agentdocs/workflow/REQ-20261113124409-监考模拟器/20261116134618-三维人物与场景返修.md)；早期照片及动作版本记录继续保留。
+三维实现与验证见[三维人物与场景返修](.agentdocs/workflow/REQ-20261113124409-监考模拟器/20261116134618-三维人物与场景返修.md)。
 
 ## 本地启动
 
